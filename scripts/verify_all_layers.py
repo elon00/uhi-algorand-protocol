@@ -5,8 +5,8 @@ Executes systematic verification across all 6 technical layers before any MainNe
 Enforces ZERO FAKE DATA and runs the Reality Gate.
 """
 
-import sys
 import os
+import sys
 
 # Ensure project root in sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -17,8 +17,9 @@ from scripts.reality_gate import (
     verify_gate_3_sha512_256_commitments,
     verify_gate_4_signed_fee_pooling,
     verify_gate_5_conway_engine,
-    verify_gate_6_uhi_asa_params
+    verify_gate_6_uhi_asa_params,
 )
+
 
 def main():
     print("=" * 78)
