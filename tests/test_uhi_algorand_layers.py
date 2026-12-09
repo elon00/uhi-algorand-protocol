@@ -4,22 +4,28 @@ Comprehensive Systematic Verification Suite for UHI Protocol on Algorand Blockch
 Ensures ALL 6 TECHNICAL LAYERS are 100% GENUINE GREEN with ZERO FAKE DATA.
 """
 
-import unittest
+import base64
+import hashlib
 import os
 import sys
-import math
-import hashlib
-import base64
+import unittest
 import warnings
+
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 # Ensure project root is in sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import algosdk
-from algosdk import account, encoding
-from algosdk.transaction import PaymentTxn, ApplicationNoOpTxn, calculate_group_id, assign_group_id
 import nacl.signing
+from algosdk import account, encoding
+from algosdk.transaction import (
+    ApplicationNoOpTxn,
+    PaymentTxn,
+    assign_group_id,
+    calculate_group_id,
+)
+
 
 class TestUhiAlgorandLayers(unittest.TestCase):
 

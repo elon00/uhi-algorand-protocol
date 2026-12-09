@@ -4,7 +4,7 @@ Defines the official Universal High Income (UHI) token on the Algorand Blockchai
 """
 
 from dataclasses import dataclass
-from typing import Optional
+
 
 @dataclass
 class UhiAsaParams:
@@ -14,14 +14,14 @@ class UhiAsaParams:
     decimals: int = 6
     default_frozen: bool = False
     url: str = "https://github.com/elon00/uhi-algorand-protocol"
-    metadata_hash: Optional[bytes] = None
+    metadata_hash: bytes | None = None
 
     # Algorand pure decentralized settings:
     # No clawback or freeze address configured to ensure absolute sovereign trust.
-    manager_address: Optional[str] = None
-    reserve_address: Optional[str] = None
-    freeze_address: Optional[str] = None
-    clawback_address: Optional[str] = None
+    manager_address: str | None = None
+    reserve_address: str | None = None
+    freeze_address: str | None = None
+    clawback_address: str | None = None
 
 
 def get_uhi_asset_create_txn_dict(sender: str, params: UhiAsaParams = UhiAsaParams()) -> dict:

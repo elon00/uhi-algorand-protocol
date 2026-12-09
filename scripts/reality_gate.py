@@ -10,21 +10,27 @@ Enforces:
 6. UHI ASA Token Parameters & Sovereign Decentralization
 """
 
-import sys
-import os
-import hashlib
-import math
 import base64
+import hashlib
+import os
+import sys
 import warnings
+
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 # Ensure project root in sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import algosdk
-from algosdk import account, encoding
-from algosdk.transaction import PaymentTxn, ApplicationNoOpTxn, calculate_group_id, assign_group_id
 import nacl.signing
+from algosdk import account, encoding
+from algosdk.transaction import (
+    ApplicationNoOpTxn,
+    PaymentTxn,
+    assign_group_id,
+    calculate_group_id,
+)
+
 
 def print_header(title):
     print("\n" + "=" * 78)
@@ -82,7 +88,7 @@ def verify_gate_1_teal_contract():
         app_res = client.compile(content)
         app_hash = app_res.get('hash')
         assert app_hash, "Compilation failed to return program hash"
-        print(f"  [PASS] Genuine AVM Compilation: Successfully compiled approval program via Algod.")
+        print("  [PASS] Genuine AVM Compilation: Successfully compiled approval program via Algod.")
         print(f"         Compiled Approval Program Hash: {app_hash}")
         
         clear_file = os.path.join(os.path.dirname(__file__), "..", "contracts", "uhi_treasury_clear.teal")
@@ -166,9 +172,9 @@ def verify_gate_3_sha512_256_commitments():
     assert real_sha512_256 != truncated_sha512, \
         "Strict Crypto Audit: True SHA-512/256 uses unique IVs distinct from truncated SHA-512!"
     
-    print(f"  [PASS] Verified Authentic FIPS 180-4 SHA-512/256 Hash:")
+    print("  [PASS] Verified Authentic FIPS 180-4 SHA-512/256 Hash:")
     print(f"         Digest: {real_sha512_256.hex()}")
-    print(f"  [PASS] Confirmed distinct from naive SHA-512 truncation (Unique NIST Initial Vector enforced).")
+    print("  [PASS] Confirmed distinct from naive SHA-512 truncation (Unique NIST Initial Vector enforced).")
 
     # Falcon-1024 State Proof Architectural Specification
     # Falcon-1024 ('f1') parameters:
@@ -282,7 +288,7 @@ def verify_gate_6_uhi_asa_params():
     print(f"  [PASS] Asset Name: {params.asset_name}")
     print(f"  [PASS] Unit Name : {params.unit_name} (Decimals: {params.decimals})")
     print(f"  [PASS] Total     : {params.total_supply:,} atomic units (1,000,000,000 UHI)")
-    print(f"  [PASS] Decentralization: Freeze=None, Clawback=None (100% Non-Custodial)")
+    print("  [PASS] Decentralization: Freeze=None, Clawback=None (100% Non-Custodial)")
     return True
 
 def main():

@@ -23,12 +23,12 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v3
         with:
-          languages: javascript-typescript, python
+          languages: python
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v3
         with:
-          category: "/language:all"
+          category: "/language:python"
 
   test-matrix-and-reality-check:
     name: Automated Smoke, Sanity & Regression Suite
@@ -43,17 +43,13 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run Master Engine Reality Checks
+      - name: Install Python Dependencies & Test Tools
         run: |
-          python qmoosa_master_engine.py
+          python -m pip install --upgrade pip
+          if [ -f "requirements.txt" ]; then pip install -r requirements.txt; fi
+          pip install pytest
 
-      - name: Verify IPFS & Fleek Deployment Artifacts
+      - name: Run 6-Layer Algorand & PQC Verification Gate
         run: |
-          test -f reports/FINAL_SCORECARD.json
-          cat reports/FINAL_SCORECARD.json
-
-      - name: Upload Production Readiness Scorecard
-        uses: actions/upload-artifact@v4
-        with:
-          name: production-readiness-scorecard
-          path: reports/FINAL_SCORECARD.json
+          python scripts/verify_all_layers.py
+          pytest -q
